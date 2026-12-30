@@ -100,14 +100,22 @@ def main():
     log(f"연결 확인: {name}")
     if check:
         r = http("GET", f"{base}/{ig}/content_publishing_limit", fields="quota_usage", access_token=token)
+        m = http("GET", f"{base}/{ig}/media", fields="media_type,timestamp,permalink", limit="5", access_token=token)
+        for x in m.get("data", []):
+            log(f"최근 게시물: {x.get('media_type')} {x.get('timestamp')} {x.get('permalink')}")
         return log(f"게시 한도 확인: {r.get('data')} (게시하지 않음)")
     log(f"{card['id']} {card['time']} 게시까지 {wait / 60:.0f}분 기다림")
     time.sleep(wait)
-    pid = publish(base, ig, token, card)
+    recent = http("GET", f"{base}/{ig}/media", fields="id,caption,media_type", limit="25", access_token=token).get("data", [])
+    same = [m["id"] for m in recent if m.get("media_type") == "CAROUSEL_ALBUM"
+            and "".join((m.get("caption") or "").split()) == "".join(card["caption"].split())]
+    if same:
+        log(f"{card['id']} 같은 카드가 이미 올라가 있어 건너뜀")
+    pid = same[0] if same else publish(base, ig, token, card)
     posted.append({"id": card["id"], "at": f"{datetime.now(KST):%Y-%m-%d %H:%M}", "post": pid})
     with open(os.path.join(HERE, "posted.json"), "w", encoding="utf-8") as f:
         json.dump(posted, f, ensure_ascii=False, indent=1)
-    log(f"{card['id']} 게시 완료")
+    log(f"{card['id']} 완료")
 
 
 if __name__ == "__main__":

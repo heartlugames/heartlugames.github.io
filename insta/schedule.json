@@ -1,8 +1,7 @@
 [
  {
   "id": "intro_ko",
-  "time": "2026-12-30 22:00",
-  "hold": true,
+  "time": "2026-12-30 21:20",
   "images": [
    "intro_ko_1.jpg",
    "intro_ko_2.jpg",
@@ -16,7 +15,6 @@
  {
   "id": "quiz_ko",
   "time": "2026-12-31 11:00",
-  "hold": true,
   "images": [
    "quiz_ko_1.jpg",
    "quiz_ko_2.jpg",
@@ -30,7 +28,6 @@
  {
   "id": "char_ko",
   "time": "2027-01-01 20:00",
-  "hold": true,
   "images": [
    "char_ko_1.jpg",
    "char_ko_2.jpg",

@@ -81,7 +81,7 @@ def pick(cards, posted, now):
     done = {p["id"] for p in posted}
     for c in sorted(cards, key=lambda c: c["time"]):
         left = (datetime.strptime(c["time"], "%Y-%m-%d %H:%M").replace(tzinfo=KST) - now).total_seconds()
-        if c["id"] in done or left < -MAX_LATE:
+        if c.get("hold") or c["id"] in done or left < -MAX_LATE:
             continue
         return (c, max(0, left)) if left <= MAX_WAIT else (None, 0)
     return None, 0
